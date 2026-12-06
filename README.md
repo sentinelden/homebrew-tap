@@ -61,7 +61,21 @@ key, and an attestation is not a certification of the app.
 macOS 14 (Sonoma) or newer, universal (Apple Silicon + Intel). The binary is
 signed with a Developer ID certificate and notarized by Apple.
 
-For Linux CI there is a GitHub Action: [sentinelden/sentinelctl-action](https://github.com/sentinelden/sentinelctl-action). It fetches a static binary for x86_64 or arm64 and checks its SHA-256 against both the published checksum and a digest committed in the Action before running it. Both builds are on 1.7.2.
+For Linux CI there is a GitHub Action: [sentinelden/sentinelctl-action](https://github.com/sentinelden/sentinelctl-action). It fetches a static binary for x86_64 or arm64 and checks its SHA-256 against both the published checksum and a digest committed in the Action before running it. The Linux builds ship on the same version number as this formula.
+
+## Open-source tools
+
+Three MIT-licensed Sentinel Den tools are in this tap too:
+
+```bash
+brew install sentinelden/tap/xcprivacy-lint   # PrivacyInfo.xcprivacy against the binary
+brew install sentinelden/tap/machoscope       # a Mach-O binary's hardening posture
+brew install sentinelden/tap/framework-size   # what a framework costs an app
+```
+
+Each has its own repository: [xcprivacy-lint](https://github.com/sentinelden/xcprivacy-lint),
+[machoscope](https://github.com/sentinelden/machoscope) and
+[framework-size-report](https://github.com/sentinelden/framework-size-report).
 
 ## Related
 
@@ -72,5 +86,6 @@ For Linux CI there is a GitHub Action: [sentinelden/sentinelctl-action](https://
 
 ## License
 
-`sentinelctl` is proprietary software. This repository contains only the
-Homebrew formula that installs it.
+`sentinelctl` and SentinelDen Studio are proprietary software; the three tools above
+are MIT-licensed in their own repositories. This repository contains only the
+Homebrew formulae and the cask that install them.
